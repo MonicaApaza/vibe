@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Para mi esposo en San Valentín - Un sitio especial lleno de amor">
+    <meta property="og:title" content="Para Mi Amor en San Valentín">
+    <meta property="og:description" content="Un mensaje especial para mi compañero de vida">
+    <meta property="og:type" content="website">
+    <title>Alvaro ❤️</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer">
+        <button class="music-toggle" id="musicToggle" title="Reproducir música">
+            🎵
+        </button>
+        <div class="audio-player" id="audioPlayer">
+            <audio id="audioElement" loop autoplay>
+                <source src="Nothing.mp3" type="audio/mpeg">
+            </audio>
+            <div class="player-controls">
+                <button class="play-btn" id="playBtn">▶️</button>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+            </div>
+            <div class="song-info">
+                <p class="song-title">Nothing</p>
+                <p class="song-artist">Bruno Major</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in">Alvaro</h1>
+            <p class="hero-subtitle fade-in-delay">Eres mi hogar, mi compañero de vida</p>
+            <p class="hero-text fade-in-delay-2">
+                Cuando estoy contigo, siento que estoy en casa.<br>
+                Puedo compartir mis miedos y mis alegrías,<br>
+                sabiendo que siempre estarás ahí.
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            <span>❤</span>
+        </div>
+    </section>
+
+    <!-- 5 Razones Section -->
+    <section class="reasons-section" id="reasons">
+        <div class="container">
+            <h2 class="section-title">5 Razones Por Las Que Te Elijo</h2>
+            <p class="section-subtitle">Cada día te elijo por estas y mil razones más</p>
+            
+            <div class="reasons-grid">
+                <div class="reason-card" data-reason="1">
+                    <div class="reason-icon">🏠</div>
+                    <div class="reason-number">1</div>
+                    <h3>Mi Hogar</h3>
+                    <p>Me haces sentir en casa sin importar dónde estemos</p>
+                </div>
+
+                <div class="reason-card" data-reason="2">
+                    <div class="reason-icon">💭</div>
+                    <div class="reason-number">2</div>
+                    <h3>Mi Confidente</h3>
+                    <p>Puedo compartirte mis miedos y alegrías</p>
+                </div>
+
+                <div class="reason-card" data-reason="3">
+                    <div class="reason-icon">📚</div>
+                    <div class="reason-number">3</div>
+                    <h3>Mi Maestro</h3>
+                    <p>Aprendo mucho de ti</p>
+                </div>
+
+                <div class="reason-card" data-reason="4">
+                    <div class="reason-icon">🛡️</div>
+                    <div class="reason-number">4</div>
+                    <h3>Mi Refugio</h3>
+                    <p>Eres mi refugio en los días difíciles</p>
+                </div>
+
+                <div class="reason-card" data-reason="5">
+                    <div class="reason-icon">✨</div>
+                    <div class="reason-number">5</div>
+                    <h3>Mi Inspiración</h3>
+                    <p>Me inspiras a ser mejor cada día</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Nuestros Momentos</h2>
+            <p class="section-subtitle">Recuerdos que llevaré por siempre en mi corazón</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" data-index="0">
+                    <img src="images/grad.jpeg" alt="Nuestro momento especial 1">
+                    <div class="gallery-overlay">
+                        <span>Ver</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="1">
+                    <img src="images/morsas.jpeg" alt="Nuestro momento especial 2">
+                    <div class="gallery-overlay">
+                        <span>Ver</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="2">
+                    <img src="images/train.jpeg" alt="Nuestro momento especial 3">
+                    <div class="gallery-overlay">
+                        <span>Ver</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="3">
+                    <img src="images/sunset.JPG" alt="Nuestro momento especial 4">
+                    <div class="gallery-overlay">
+                        <span>Ver</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="4">
+                    <img src="images/compra.jpg" alt="Nuestro momento especial 5">
+                    <div class="gallery-overlay">
+                        <span>Ver</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="5">
+                    <img src="images/umbrela.jpg" alt="Nuestro momento especial 6">
+                    <div class="gallery-overlay">
+                        <span>Ver</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="6">
+                    <img src="images/viaje.jpg" alt="Nuestro momento especial 7">
+                    <div class="gallery-overlay">
+                        <span>Ver</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+        <img src="" alt="Imagen ampliada" id="lightboxImg">
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <!-- Final Message Section -->
+    <section class="final-message" id="message">
+        <div class="container">
+            <div class="message-content">
+                <h2>Feliz Día de San Valentín, Alvaro</h2>
+                <p class="message-text">
+                    Gracias por ser mi compañero de vida,<br>
+                    por hacerme sentir que tengo un hogar contigo,<br>
+                    por escuchar mis miedos y celebrar mis alegrías.<br>
+                    <br>
+                    Alvaro, eres el amor de mi vida y mi mejor amigo.<br>
+                    Te amo hoy y siempre.
+                </p>
+                <p class="signature">Con todo mi amor,<br><strong>Mónica</strong></p>
+                <div class="final-hearts">
+                    <span class="heart-bounce">❤️</span>
+                    <span class="heart-bounce-delay">❤️</span>
+                    <span class="heart-bounce">❤️</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Hecho con ❤️ en San Valentín 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
