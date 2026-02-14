@@ -35,14 +35,12 @@ const observer = new IntersectionObserver((entries) => {
 
 function initScrollAnimations() {
     const reasonCards = document.querySelectorAll('.reason-card');
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    
     reasonCards.forEach(card => observer.observe(card));
-    galleryItems.forEach(item => observer.observe(item));
 }
 
 // ========== LIGHTBOX GALLERY ==========
 let currentImageIndex = 0;
+let isTransitioning = false;
 const galleryImages = [
     'images/grad.jpeg',
     'images/morsas.jpeg',
@@ -57,10 +55,26 @@ function openLightbox(index) {
     currentImageIndex = index;
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxImgAlt = document.getElementById('lightboxImgAlt');
     const counter = document.getElementById('lightboxCounter');
     
+    lightbox.classList.remove('closing');
     lightbox.classList.add('active');
-    lightboxImg.src = galleryImages[currentImageIndex];
+    
+    // Setup images
+    lightboxImg.classList.remove('fade-out', 'fade-in');
+    lightboxImgAlt.classList.remove('fade-out', 'fade-in');
+    lightboxImg.style.opacity = '1';
+    lightboxImgAlt.style.opacity = '0';
+    
+    // Preload and set main image
+    const img = new Image();
+    img.onload = () => {
+        lightboxImg.src = galleryImages[currentImageIndex];
+        lightboxImg.classList.add('fade-in');
+    };
+    img.src = galleryImages[currentImageIndex];
+    
     counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
     
     // Prevent body scroll
@@ -69,11 +83,19 @@ function openLightbox(index) {
 
 function closeLightbox() {
     const lightbox = document.getElementById('lightbox');
-    lightbox.classList.remove('active');
-    document.body.style.overflow = 'auto';
+    lightbox.classList.add('closing');
+    
+    setTimeout(() => {
+        lightbox.classList.remove('active', 'closing');
+        document.body.style.overflow = 'auto';
+    }, 300);
 }
 
 function navigateLightbox(direction) {
+    if (isTransitioning) return;
+    
+    isTransitioning = true;
+    
     currentImageIndex += direction;
     
     if (currentImageIndex < 0) {
@@ -83,15 +105,35 @@ function navigateLightbox(direction) {
     }
     
     const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxImgAlt = document.getElementById('lightboxImgAlt');
     const counter = document.getElementById('lightboxCounter');
     
-    lightboxImg.style.opacity = '0';
+    // Determine which image is currently visible
+    const isMainVisible = lightboxImg.style.opacity === '1' || lightboxImg.style.opacity === '';
+    const visibleImg = isMainVisible ? lightboxImg : lightboxImgAlt;
+    const hiddenImg = isMainVisible ? lightboxImgAlt : lightboxImg;
     
-    setTimeout(() => {
-        lightboxImg.src = galleryImages[currentImageIndex];
+    // Preload new image
+    const newImg = new Image();
+    newImg.onload = () => {
+        // Set new image to hidden layer
+        hiddenImg.src = galleryImages[currentImageIndex];
+        
+        // Crossfade
+        visibleImg.classList.remove('fade-in');
+        visibleImg.classList.add('fade-out');
+        hiddenImg.classList.remove('fade-out');
+        hiddenImg.classList.add('fade-in');
+        
+        // Update counter
         counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
-        lightboxImg.style.opacity = '1';
-    }, 200);
+        
+        // Wait for transition to complete
+        setTimeout(() => {
+            isTransitioning = false;
+        }, 500);
+    };
+    newImg.src = galleryImages[currentImageIndex];
 }
 
 function initLightbox() {
@@ -142,6 +184,142 @@ function initSmoothScroll() {
     });
 }
 
+// ========== CAROUSEL GALLERY ==========
+let carouselCurrentIndex = 0;
+let carouselInterval = null;
+let isCarouselPlaying = true;
+const carouselDelay = 4000; // 4 seconds
+
+const carouselImages = [
+    'images/grad.jpeg',
+    'images/morsas.jpeg',
+    'images/train.jpeg',
+    'images/sunset.JPG',
+    'images/compra.jpg',
+    'images/umbrela.jpg',
+    'images/viaje.jpg'
+];
+
+function initCarousel() {
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dotsContainer = document.getElementById('carouselDots');
+    const playPauseBtn = document.getElementById('carouselPlayPause');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    
+    // Create dots
+    slides.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.className = 'carousel-dot';
+        if (index === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+    });
+    
+    // Navigation buttons
+    prevBtn.addEventListener('click', () => {
+        pauseCarousel();
+        previousSlide();
+    });
+    
+    nextBtn.addEventListener('click', () => {
+        pauseCarousel();
+        nextSlide();
+    });
+    
+    // Play/Pause button
+    playPauseBtn.addEventListener('click', togglePlayPause);
+    
+    // Click to open lightbox
+    slides.forEach((slide, index) => {
+        slide.addEventListener('click', (e) => {
+            if (!e.target.closest('.carousel-btn')) {
+                pauseCarousel();
+                openLightbox(index);
+            }
+        });
+    });
+    
+    // Pause on hover
+    const carouselWrapper = document.querySelector('.carousel-wrapper');
+    carouselWrapper.addEventListener('mouseenter', pauseCarousel);
+    carouselWrapper.addEventListener('mouseleave', () => {
+        if (isCarouselPlaying) startCarousel();
+    });
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        const lightbox = document.getElementById('lightbox');
+        if (!lightbox.classList.contains('active')) {
+            if (e.key === 'ArrowLeft') {
+                pauseCarousel();
+                previousSlide();
+            } else if (e.key === 'ArrowRight') {
+                pauseCarousel();
+                nextSlide();
+            }
+        }
+    });
+    
+    // Start autoplay
+    startCarousel();
+}
+
+function startCarousel() {
+    if (carouselInterval) clearInterval(carouselInterval);
+    carouselInterval = setInterval(nextSlide, carouselDelay);
+}
+
+function pauseCarousel() {
+    if (carouselInterval) {
+        clearInterval(carouselInterval);
+        carouselInterval = null;
+    }
+}
+
+function togglePlayPause() {
+    isCarouselPlaying = !isCarouselPlaying;
+    const playIcon = document.querySelector('.play-icon');
+    
+    if (isCarouselPlaying) {
+        playIcon.textContent = '⏸';
+        startCarousel();
+    } else {
+        playIcon.textContent = '▶';
+        pauseCarousel();
+    }
+}
+
+function goToSlide(index) {
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    
+    // Remove active class from current
+    slides[carouselCurrentIndex].classList.remove('active', 'fade-in');
+    slides[carouselCurrentIndex].classList.add('fade-out');
+    dots[carouselCurrentIndex].classList.remove('active');
+    
+    // Update index
+    carouselCurrentIndex = index;
+    
+    // Add active class to new
+    setTimeout(() => {
+        slides.forEach(slide => slide.classList.remove('fade-out'));
+        slides[carouselCurrentIndex].classList.add('active', 'fade-in');
+        dots[carouselCurrentIndex].classList.add('active');
+    }, 100);
+}
+
+function nextSlide() {
+    const nextIndex = (carouselCurrentIndex + 1) % carouselImages.length;
+    goToSlide(nextIndex);
+}
+
+function previousSlide() {
+    const prevIndex = (carouselCurrentIndex - 1 + carouselImages.length) % carouselImages.length;
+    goToSlide(prevIndex);
+}
+
 // ========== PARALLAX EFFECT ==========
 function initParallax() {
     let ticking = false;
@@ -156,21 +334,6 @@ function initParallax() {
                     hero.style.transform = `translateY(${scrolled * 0.3}px)`;
                     hero.style.opacity = 1 - (scrolled / 600);
                 }
-                
-                // Horizontal gallery parallax effect
-                const galleryItems = document.querySelectorAll('.gallery-item');
-                galleryItems.forEach((item, index) => {
-                    const rect = item.getBoundingClientRect();
-                    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-                    
-                    if (isVisible) {
-                        // Odd images move right, even images move left
-                        const direction = index % 2 === 0 ? 1 : -1;
-                        const centerOffset = (window.innerHeight / 2) - rect.top - (rect.height / 2);
-                        const movement = centerOffset * 0.15 * direction;
-                        item.style.transform = `translateX(${movement}px)`;
-                    }
-                });
                 
                 ticking = false;
             });
@@ -300,15 +463,12 @@ function initMusicPlayer() {
 document.addEventListener('DOMContentLoaded', () => {
     createFloatingHearts();
     initScrollAnimations();
+    initCarousel();
     initLightbox();
     initSmoothScroll();
     initParallax();
     initReasonCards();
     initMusicPlayer();
-    
-    // Add fade transition to lightbox image
-    const lightboxImg = document.getElementById('lightboxImg');
-    lightboxImg.style.transition = 'opacity 0.2s ease';
     
     console.log('💕 Página de San Valentín cargada con amor 💕');
 });

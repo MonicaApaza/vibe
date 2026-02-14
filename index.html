@@ -105,49 +105,55 @@
             <h2 class="section-title">Nuestros Momentos</h2>
             <p class="section-subtitle">Recuerdos que llevaré por siempre en mi corazón</p>
             
-            <div class="gallery-grid">
-                <div class="gallery-item" data-index="0">
-                    <img src="images/grad.jpeg" alt="Nuestro momento especial 1">
-                    <div class="gallery-overlay">
-                        <span>Ver</span>
+            <div class="carousel-container">
+                <div class="carousel-wrapper">
+                    <div class="carousel-slides">
+                        <div class="carousel-slide active" data-index="0">
+                            <img src="images/grad.jpeg" alt="Nuestro momento especial 1">
+                            <div class="carousel-caption">Nuestro momento especial</div>
+                        </div>
+                        <div class="carousel-slide" data-index="1">
+                            <img src="images/morsas.jpeg" alt="Nuestro momento especial 2">
+                            <div class="carousel-caption">Momentos inolvidables</div>
+                        </div>
+                        <div class="carousel-slide" data-index="2">
+                            <img src="images/train.jpeg" alt="Nuestro momento especial 3">
+                            <div class="carousel-caption">Aventuras juntos</div>
+                        </div>
+                        <div class="carousel-slide" data-index="3">
+                            <img src="images/sunset.JPG" alt="Nuestro momento especial 4">
+                            <div class="carousel-caption">Atardeceres contigo</div>
+                        </div>
+                        <div class="carousel-slide" data-index="4">
+                            <img src="images/compra.jpg" alt="Nuestro momento especial 5">
+                            <div class="carousel-caption">Pequeños momentos</div>
+                        </div>
+                        <div class="carousel-slide" data-index="5">
+                            <img src="images/umbrela.jpg" alt="Nuestro momento especial 6">
+                            <div class="carousel-caption">Bajo la lluvia</div>
+                        </div>
+                        <div class="carousel-slide" data-index="6">
+                            <img src="images/viaje.jpg" alt="Nuestro momento especial 7">
+                            <div class="carousel-caption">Viajando juntos</div>
+                        </div>
                     </div>
+                    
+                    <!-- Navigation Arrows -->
+                    <button class="carousel-btn carousel-btn-prev" id="carouselPrev">
+                        <span>‹</span>
+                    </button>
+                    <button class="carousel-btn carousel-btn-next" id="carouselNext">
+                        <span>›</span>
+                    </button>
                 </div>
-                <div class="gallery-item" data-index="1">
-                    <img src="images/morsas.jpeg" alt="Nuestro momento especial 2">
-                    <div class="gallery-overlay">
-                        <span>Ver</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-index="2">
-                    <img src="images/train.jpeg" alt="Nuestro momento especial 3">
-                    <div class="gallery-overlay">
-                        <span>Ver</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-index="3">
-                    <img src="images/sunset.JPG" alt="Nuestro momento especial 4">
-                    <div class="gallery-overlay">
-                        <span>Ver</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-index="4">
-                    <img src="images/compra.jpg" alt="Nuestro momento especial 5">
-                    <div class="gallery-overlay">
-                        <span>Ver</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-index="5">
-                    <img src="images/umbrela.jpg" alt="Nuestro momento especial 6">
-                    <div class="gallery-overlay">
-                        <span>Ver</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-index="6">
-                    <img src="images/viaje.jpg" alt="Nuestro momento especial 7">
-                    <div class="gallery-overlay">
-                        <span>Ver</span>
-                    </div>
-                </div>
+                
+                <!-- Dots Indicators -->
+                <div class="carousel-dots" id="carouselDots"></div>
+                
+                <!-- Play/Pause Control -->
+                <button class="carousel-play-pause" id="carouselPlayPause" title="Pausar">
+                    <span class="play-icon">⏸</span>
+                </button>
             </div>
         </div>
     </section>
@@ -157,7 +163,10 @@
         <button class="lightbox-close" id="lightboxClose">&times;</button>
         <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
         <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
-        <img src="" alt="Imagen ampliada" id="lightboxImg">
+        <div class="lightbox-images">
+            <img src="" alt="Imagen ampliada" id="lightboxImg" class="lightbox-img-main">
+            <img src="" alt="Imagen ampliada" id="lightboxImgAlt" class="lightbox-img-alt">
+        </div>
         <div class="lightbox-counter" id="lightboxCounter"></div>
     </div>
 

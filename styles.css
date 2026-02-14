@@ -307,94 +307,234 @@ section {
     line-height: 1.6;
 }
 
-/* ========== GALLERY SECTION ========== */
+/* ========== GALLERY CAROUSEL SECTION ========== */
 .gallery-section {
     background: var(--cream);
     padding: 80px 20px 120px 20px;
     overflow: hidden;
 }
 
-.gallery-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 100px;
-    max-width: 100%;
+.carousel-container {
+    max-width: 900px;
     margin: 0 auto;
-}
-
-.gallery-item {
     position: relative;
-    border-radius: 15px;
+}
+
+.carousel-wrapper {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    border-radius: 20px;
     overflow: hidden;
-    cursor: pointer;
-    height: 450px;
-    width: 700px;
-    max-width: 90vw;
-    box-shadow: 0 8px 25px var(--shadow);
-    transition: box-shadow 0.3s ease;
-    opacity: 0;
-    will-change: transform;
+    box-shadow: 0 15px 50px var(--shadow);
 }
 
-.gallery-item:nth-child(odd) {
-    margin-left: 10%;
-}
-
-.gallery-item:nth-child(even) {
-    margin-left: auto;
-    margin-right: 10%;
-}
-
-.gallery-item.visible {
-    animation: fadeInUp 0.8s ease forwards;
-}
-
-@keyframes fadeInUp {
-    to {
-        opacity: 1;
-    }
-}
-
-.gallery-item:hover {
-    box-shadow: 0 12px 35px var(--shadow);
-}
-
-.gallery-item img {
+.carousel-slides {
+    position: relative;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.3s ease;
 }
 
-.gallery-item:hover img {
-    transform: scale(1.1);
-}
-
-.gallery-overlay {
+.carousel-slide {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: var(--overlay);
-    display: flex;
-    justify-content: center;
-    align-items: center;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.gallery-item:hover .gallery-overlay {
+.carousel-slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.carousel-slide.fade-out {
+    opacity: 0;
+    transform: scale(0.95);
+    z-index: 1;
+}
+
+.carousel-slide.fade-in {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.carousel-slide:hover img {
+    transform: scale(1.05);
+}
+
+.carousel-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: var(--text-light);
+    padding: 40px 20px 20px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.carousel-slide:hover .carousel-caption {
     opacity: 1;
 }
 
-.gallery-overlay span {
+/* Navigation Buttons */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+}
+
+.carousel-wrapper:hover .carousel-btn {
+    opacity: 1;
+}
+
+.carousel-btn:hover {
+    background: var(--coral);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn span {
+    font-size: 2rem;
+    color: var(--text-dark);
+    font-weight: bold;
+    line-height: 1;
+}
+
+.carousel-btn:hover span {
     color: var(--text-light);
-    font-size: 1.5rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+}
+
+.carousel-btn-prev {
+    left: 20px;
+}
+
+.carousel-btn-next {
+    right: 20px;
+}
+
+/* Dots Indicators */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--peach);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.carousel-dot:hover {
+    background: var(--coral);
+    transform: scale(1.2);
+}
+
+.carousel-dot.active {
+    background: var(--deep-coral);
+    width: 30px;
+    border-radius: 6px;
+    border-color: var(--coral);
+}
+
+/* Play/Pause Button */
+.carousel-play-pause {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-play-pause:hover {
+    background: var(--coral);
+    transform: scale(1.1);
+}
+
+.play-icon {
+    font-size: 1.2rem;
+}
+
+.carousel-play-pause:hover .play-icon {
+    filter: brightness(2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .carousel-wrapper {
+        height: 400px;
+    }
+    
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        opacity: 1;
+    }
+    
+    .carousel-btn span {
+        font-size: 1.5rem;
+    }
+    
+    .carousel-btn-prev {
+        left: 10px;
+    }
+    
+    .carousel-btn-next {
+        right: 10px;
+    }
+    
+    .carousel-caption {
+        font-size: 1.1rem;
+    }
 }
 
 /* ========== LIGHTBOX ========== */
@@ -409,18 +549,77 @@ section {
     z-index: 9999;
     justify-content: center;
     align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
 .lightbox.active {
     display: flex;
+    animation: lightboxFadeIn 0.3s ease forwards;
+}
+
+.lightbox.closing {
+    animation: lightboxFadeOut 0.3s ease forwards;
+}
+
+@keyframes lightboxFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes lightboxFadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+.lightbox-images {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .lightbox img {
-    max-width: 90%;
-    max-height: 90%;
+    max-width: 100%;
+    max-height: 90vh;
     object-fit: contain;
     border-radius: 10px;
     box-shadow: 0 0 50px rgba(255, 159, 143, 0.5);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.lightbox-img-main {
+    opacity: 1;
+    z-index: 2;
+}
+
+.lightbox-img-alt {
+    opacity: 0;
+    z-index: 1;
+}
+
+.lightbox img.fade-out {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+.lightbox img.fade-in {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
 }
 
 .lightbox-close {
